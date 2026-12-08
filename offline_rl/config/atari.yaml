@@ -1,0 +1,143 @@
+##############################################################################
+# Copyright (c) 2024-2026, NVIDIA Corporation. All rights reserved.
+#
+# Permission is hereby granted, free of charge, to any person obtaining a
+# copy of this software and associated documentation files (the "Software"),
+# to deal in the Software without restriction, including without limitation
+# the rights to use, copy, modify, merge, publish, distribute, sublicense,
+# and/or sell copies of the Software, and to permit persons to whom the
+# Software is furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in
+# all copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+# THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+# FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+# DEALINGS IN THE SOFTWARE.
+##############################################################################
+
+awr_gbrl_splitrl:
+  n_steps: 50000
+  eval_freq: 5000
+  batch_size: 1024
+  policy_lr: 0.025
+  value_lr: 0.005
+  policy_lr_scheduler: Linear
+  policy_stop_lr: 0.0005
+  value_lr_scheduler: Const
+  beta: 1.0
+  gbrl_gamma: 1.0
+  tree_max_depth: 5
+  grow_policy: oblivious
+  entropy_coef: 0.01
+  gradient_steps: 1
+  normalize_advantage: true
+  normalize_returns: true
+
+awr_gbrl:
+  n_steps: 50000
+  eval_freq: 5000
+  batch_size: 1024
+  policy_lr: 0.025
+  value_lr: 0.005
+  policy_lr_scheduler: Linear
+  policy_stop_lr: 0.0005
+  value_lr_scheduler: Const
+  beta: 1.0
+  gbrl_gamma: 1.0
+  tree_max_depth: 5
+  grow_policy: oblivious
+  entropy_coef: 0.01
+  gradient_steps: 1
+  normalize_advantage: true
+  normalize_returns: true
+
+awr_nn:
+  n_steps: 50000
+  eval_freq: 5000
+  batch_size: 256
+  gamma: 1.0
+  beta: 1.0
+  entropy_coef: 0.00015236423957912837
+  nn_max_grad_norm: 1.059765001838473
+  policy_learning_rate: 0.0001413012108053046
+  value_learning_rate: 0.0030286794479380025
+  obs_norm: standard
+  normalize_advantage: true
+  normalize_returns: true
+  value_gradient_steps: 10
+  policy_gradient_steps: 5
+
+discrete_cql:
+  n_steps: 500000
+  eval_freq: 250000
+  batch_size: 128
+  gamma: 0.99
+  target_update_interval: 2000
+  learning_rate: 0.0002635294252866974
+  cql_alpha: 4.1366063949758125
+  n_critics: 1
+  obs_norm: none
+
+discrete_bcq:
+  n_steps: 500000
+  eval_freq: 250000
+  batch_size: 128
+  gamma: 0.99
+  target_update_interval: 2000
+  learning_rate: 0.0002111731523799698
+  n_critics: 1
+  bcq_action_flexibility: 0.4646008122005163
+  obs_norm: standard
+
+discrete_dt:
+  n_steps: 250000
+  eval_freq: 250000
+  batch_size: 128
+  learning_rate: 0.0002552184966046063
+  dt_context_size: 30
+  dt_num_heads: 8
+  dt_num_layers: 3
+  dt_dropout: 0.28204453860612827
+  dt_target_return: 1450
+  obs_norm: minmax
+
+awr_bc_nn:
+  n_steps: 50000
+  eval_freq: 5000
+  batch_size: 256
+  gamma: 1.0
+  beta: 1.0
+  entropy_coef: 0.00015236423957912837
+  nn_max_grad_norm: 1.059765001838473
+  policy_learning_rate: 0.0001413012108053046
+  value_learning_rate: 0.0030286794479380025
+  obs_norm: standard
+  normalize_advantage: true
+  normalize_returns: true
+  value_gradient_steps: 10
+  policy_gradient_steps: 5
+  bc_coef: 1.0
+
+awr_gbrl_bc:
+  n_steps: 50000
+  eval_freq: 5000
+  batch_size: 1024
+  policy_lr: 0.025
+  value_lr: 0.005
+  policy_lr_scheduler: Linear
+  policy_stop_lr: 0.0005
+  value_lr_scheduler: Const
+  beta: 1.0
+  gbrl_gamma: 1.0
+  tree_max_depth: 5
+  grow_policy: oblivious
+  entropy_coef: 0.01
+  gradient_steps: 1
+  normalize_advantage: true
+  normalize_returns: true
+  bc_coef: 1.0

@@ -1,0 +1,81 @@
+##############################################################################
+# Copyright (c) 2024-2026, NVIDIA Corporation. All rights reserved.
+#
+# Permission is hereby granted, free of charge, to any person obtaining a
+# copy of this software and associated documentation files (the "Software"),
+# to deal in the Software without restriction, including without limitation
+# the rights to use, copy, modify, merge, publish, distribute, sublicense,
+# and/or sell copies of the Software, and to permit persons to whom the
+# Software is furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in
+# all copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+# THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+# FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+# DEALINGS IN THE SOFTWARE.
+##############################################################################
+
+[project]
+name = "split-rl"
+version = "1.0.0"
+description = "Split-RL: Local Conflict Resolution in Reinforcement Learning (NeurIPS 2026)"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "LICENSES/*"]
+authors = [
+    {name = "Benjamin Fuhrer", email = "bfuhrer@nvidia.com"},
+    {name = "Chen Tessler", email = "ctessler@nvidia.com"},
+    {name = "Gal Dalal", email = "gdalal@nvidia.com"},
+]
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "gbrl==1.2.0",
+    "torch>=2.5.0",
+    "numpy>=1.21,<2",
+    "scikit-learn>=1.0.0",
+    "gymnasium[atari]==1.0.0",
+    "ale-py==0.10.1",
+    "stable-baselines3==2.7.1",
+    "sb3-contrib==2.7.1",
+    "shimmy>=0.2.1",
+    "minigrid==2.3.1",
+    "sumo-rl",
+    "citylearn==2.3.1",
+    "supersuit",
+    "pettingzoo==1.24.3",
+    "gym>=0.26.0",
+    "h5py>=3.7.0",
+    "tqdm>=4.66.1",
+    "typing-extensions>=4.8.0",
+    "structlog==20.2.0",
+    "colorama==0.4.4",
+    "click==8.0.1",
+    "dataclasses-json>=0.5.7",
+    "huggingface-sb3>=3.0",
+    "huggingface-hub>=0.20.0",
+    "flax>=0.8.0",
+    "PyYAML==6.0.1",
+    "wandb",
+    "tensorboard>=2.15.1",
+    "tensorboardX",
+    "matplotlib>=3.5.0",
+    "opencv-python>=4.7.0",
+]
+
+[project.urls]
+Repository = "https://github.com/NVlabs/split_rl"
+GBRL = "https://github.com/NVlabs/gbrl"
+
+# The experiment code is run as scripts from constrained_rl/ and offline_rl/
+# (see README), so Poetry only manages dependencies here.
+[tool.poetry]
+package-mode = false
+
+[build-system]
+requires = ["poetry-core>=2.0.0"]
+build-backend = "poetry.core.masonry.api"

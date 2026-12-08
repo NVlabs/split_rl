@@ -1,0 +1,157 @@
+##############################################################################
+# Copyright (c) 2024-2026, NVIDIA Corporation. All rights reserved.
+#
+# Permission is hereby granted, free of charge, to any person obtaining a
+# copy of this software and associated documentation files (the "Software"),
+# to deal in the Software without restriction, including without limitation
+# the rights to use, copy, modify, merge, publish, distribute, sublicense,
+# and/or sell copies of the Software, and to permit persons to whom the
+# Software is furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in
+# all copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+# THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+# FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+# DEALINGS IN THE SOFTWARE.
+##############################################################################
+
+seeds: [0, 5, 10, 42, 64, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110]
+ablation_seeds: [0, 5, 10, 42, 64, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109]
+
+shared:
+  env_type: citylearn
+  env_name: citylearn_challenge_2023_phase_2_local_evaluation
+  device: cuda
+  num_envs: 1
+
+split_rl:
+  algo_type: split_rl
+  shared_tree_struct: true
+  max_depth: 4
+  grow_policy: oblivious
+  split_score_func: cosine
+  lambda_penalty: 1.0
+  batch_size: 128
+  n_steps: 256
+  n_epochs: 20
+  gamma: 0.95
+  gae_lambda: 0.95
+  clip_range: 0.2
+  ent_coef: 0.0005948685076382568
+  vf_coef: 0.871923
+  target_kl: 0.05
+  fixed_std: true
+  log_std_init: -3
+  policy_lr: 0.00004656645005832759
+  value_lr: 0.0004282853745721814
+  cost_lr: 0.002007142076491712
+  log_std_lr: lin_0.003
+  min_log_std_lr: 0.00005
+
+ppo_lag:
+  algo_type: ppo_lag
+  wrapper: normalize
+  wrapper_kwargs: '{"norm_obs": false, "norm_reward": true}'
+  batch_size: 64
+  n_steps: 256
+  n_epochs: 4
+  gamma: 0.9
+  gae_lambda: 0.95
+  clip_range: 0.3
+  clip_range_cf: 0.2
+  ent_coef: 0.000024798365415686176
+  vf_coef: 0.25
+  cf_coef: 0.25
+  max_grad_norm: 2.200920664966898
+  learning_rate: 0.0018607380902524416
+  lagrangian_multiplier_init: 1
+  lagrangian_upper_bound: 5
+  lambda_lr: 0.042914196610239264
+  lambda_optimizer: Adam
+
+ppo_lag_gbrl:
+  algo_type: ppo_lag_gbrl
+  shared_tree_struct: true
+  max_depth: 4
+  grow_policy: oblivious
+  split_score_func: cosine
+  batch_size: 64
+  n_steps: 256
+  n_epochs: 10
+  gamma: 0.95
+  gae_lambda: 0.95
+  clip_range: 0.2
+  ent_coef: 0.0005948685076382568
+  vf_coef: 0.871923
+  target_kl: 0.05
+  fixed_std: true
+  log_std_init: -3
+  policy_lr: 0.00004656645005832759
+  value_lr: 0.0004282853745721814
+  log_std_lr: lin_0.003
+  min_log_std_lr: 0.00005
+  cf_coef: 0.25
+  lagrangian_multiplier_init: 1
+  lagrangian_upper_bound: 5
+  lambda_lr: 0.042914196610239264
+  lambda_optimizer: Adam
+
+cpo:
+  algo_type: cpo
+  wrapper: normalize
+  wrapper_kwargs: '{"norm_obs": false, "norm_reward": true}'
+  batch_size: 128
+  n_steps: 512
+  gamma: 0.9
+  gae_lambda: 0.9
+  learning_rate: 0.00005281229094262981
+  target_kl: 0.02
+  n_critic_updates: 20
+  cg_max_steps: 15
+  cg_damping: 0.01046710850963677
+  line_search_shrinking_factor: 0.8
+  line_search_max_iter: 15
+
+cup:
+  algo_type: cup
+  wrapper: normalize
+  wrapper_kwargs: '{"norm_obs": false, "norm_reward": true}'
+  batch_size: 256
+  n_steps: 256
+  n_epochs: 20
+  gamma: 0.95
+  gae_lambda: 0.95
+  clip_range: 0.2
+  clip_range_cf: 0.2
+  ent_coef: 0.003992162099247239
+  vf_coef: 0.5
+  cf_coef: 1
+  max_grad_norm: 4.65598918448398
+  learning_rate: 0.00004260766604678242
+  lagrangian_multiplier_init: 0.1
+  lagrangian_upper_bound: 2
+  lambda_lr: 0.025866834527792263
+  cup_target_kl: 0.02
+
+ipo:
+  algo_type: ipo
+  wrapper: normalize
+  wrapper_kwargs: '{"norm_obs": false, "norm_reward": true}'
+  batch_size: 64
+  n_steps: 512
+  n_epochs: 20
+  gamma: 0.9
+  gae_lambda: 0.95
+  clip_range: 0.2
+  clip_range_cf: 0.3
+  ent_coef: 0.004180856848805855
+  vf_coef: 1
+  max_grad_norm: 0.4215309452400429
+  learning_rate: 0.00002837214577233064
+  kappa: 0.028897022573707923
+  penalty_max: 50

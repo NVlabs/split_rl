@@ -1,0 +1,146 @@
+##############################################################################
+# Copyright (c) 2024-2026, NVIDIA Corporation. All rights reserved.
+#
+# Permission is hereby granted, free of charge, to any person obtaining a
+# copy of this software and associated documentation files (the "Software"),
+# to deal in the Software without restriction, including without limitation
+# the rights to use, copy, modify, merge, publish, distribute, sublicense,
+# and/or sell copies of the Software, and to permit persons to whom the
+# Software is furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in
+# all copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+# THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+# FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+# DEALINGS IN THE SOFTWARE.
+##############################################################################
+
+seeds: [0, 5, 10, 42, 64, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109]
+
+shared:
+  env_type: sumo
+  device: cuda
+  num_envs: 1
+  wrapper: normalize
+  wrapper_kwargs: '{"norm_obs": false, "norm_reward": true}'
+
+split_rl:
+  algo_type: split_rl
+  shared_tree_struct: true
+  max_depth: 5
+  grow_policy: oblivious
+  split_score_func: cosine
+  batch_size: 128
+  n_steps: 512
+  n_epochs: 8
+  gamma: 0.9
+  gae_lambda: 0.95
+  clip_range: 0.2
+  ent_coef: 3.133144180516291e-05
+  vf_coef: 0.871923
+  target_kl: 0.02
+  max_policy_grad_norm: 1.0
+  max_value_grad_norm: 1.0
+  max_cost_grad_norm: 1.0
+  policy_lr: 0.05961031290783768
+  value_lr: 0.035985915279240985
+  cost_lr: 0.008364300657403394
+
+ppo_lag:
+  algo_type: ppo_lag
+  batch_size: 256
+  n_steps: 256
+  n_epochs: 20
+  gamma: 0.95
+  gae_lambda: 0.98
+  clip_range: 0.1
+  clip_range_cf: 0.2
+  ent_coef: 0.0000107690378275841
+  vf_coef: 0.5
+  cf_coef: 1
+  max_grad_norm: 0.8805910323407103
+  learning_rate: 0.0002302281039515152
+  normalize_advantage: true
+  lambda_lr: 0.000330192515266519
+  lagrangian_multiplier_init: 0.001
+  lagrangian_upper_bound: 10
+
+ppo_lag_gbrl:
+  algo_type: ppo_lag_gbrl
+  shared_tree_struct: true
+  max_depth: 5
+  grow_policy: oblivious
+  split_score_func: cosine
+  batch_size: 128
+  n_steps: 512
+  n_epochs: 8
+  gamma: 0.9
+  gae_lambda: 0.95
+  clip_range: 0.2
+  ent_coef: 3.133144180516291e-05
+  vf_coef: 0.871923
+  cf_coef: 0.5
+  target_kl: 0.02
+  max_policy_grad_norm: 1.0
+  max_value_grad_norm: 1.0
+  max_cost_grad_norm: 1.0
+  policy_lr: 0.05961031290783768
+  value_lr: 0.035985915279240985
+  cost_lr: 0.008364300657403394
+  lambda_lr: 0.000330192515266519
+  lagrangian_multiplier_init: 0.001
+  lagrangian_upper_bound: 10
+
+cpo:
+  algo_type: cpo
+  batch_size: 128
+  n_steps: 256
+  gamma: 0.95
+  gae_lambda: 0.98
+  learning_rate: 0.0025811335133468652
+  normalize_advantage: true
+  target_kl: 0.01
+  n_critic_updates: 20
+  cg_damping: 0.18956870803896148
+  cg_max_steps: 25
+  line_search_max_iter: 10
+  line_search_shrinking_factor: 0.5
+
+cup:
+  algo_type: cup
+  batch_size: 256
+  n_steps: 256
+  n_epochs: 20
+  gamma: 0.95
+  gae_lambda: 0.95
+  clip_range: 0.2
+  clip_range_cf: 0.2
+  ent_coef: 0.004166424986328314
+  vf_coef: 0.25
+  cf_coef: 1
+  max_grad_norm: 1.1877644172121675
+  learning_rate: 0.00007733090008773712
+  normalize_advantage: true
+  lagrangian_multiplier_init: 0.001
+  lagrangian_upper_bound: 10
+  lambda_lr: 0.022617992651960295
+
+ipo:
+  algo_type: ipo
+  batch_size: 256
+  n_steps: 512
+  n_epochs: 10
+  gamma: 0.9
+  gae_lambda: 0.9
+  clip_range: 0.3
+  clip_range_cf: 0.3
+  ent_coef: 0.00002243193824494993
+  vf_coef: 0.5
+  max_grad_norm: 1.240821908544218
+  learning_rate: 0.00011286124461486215
+  kappa: 0.00984735732321785

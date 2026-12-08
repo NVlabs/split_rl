@@ -1,0 +1,118 @@
+##############################################################################
+# Copyright (c) 2024-2026, NVIDIA Corporation. All rights reserved.
+#
+# Permission is hereby granted, free of charge, to any person obtaining a
+# copy of this software and associated documentation files (the "Software"),
+# to deal in the Software without restriction, including without limitation
+# the rights to use, copy, modify, merge, publish, distribute, sublicense,
+# and/or sell copies of the Software, and to permit persons to whom the
+# Software is furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in
+# all copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+# THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+# FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+# DEALINGS IN THE SOFTWARE.
+##############################################################################
+
+seeds: [0, 5, 10, 42, 64, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109]
+label_noise_seeds: [0, 5, 10, 42, 64, 101, 102, 103, 104, 105, 106, 107, 108, 109, 256]
+
+shared:
+  env_type: minigrid
+  device: cuda
+
+split_rl:
+  algo_type: split_rl
+  split_score_func: Cosine
+  max_depth: 4
+  shared_tree_struct: true
+  grow_policy: oblivious
+  lambda_penalty: 1.0
+  batch_size: 512
+  n_steps: 256
+  n_epochs: 20
+  num_envs: 16
+  policy_lr: 0.1705511311382153
+  value_lr: 0.010031711962959627
+  ent_coef: 0.0
+  gamma: 0.99
+  gae_lambda: 0.95
+
+ppo_lag:
+  algo_type: ppo_lag
+  batch_size: 128
+  n_steps: 256
+  n_epochs: 20
+  num_envs: 16
+  learning_rate: 0.0002056955118699874
+  clip_range: 0.2509276722388806
+  cost_limit: 0.1
+  lagrangian_multiplier_init: 1.6201234356499596e-05
+  lambda_lr: 0.5393262829966495
+  wrapper: normalize
+
+ppo_lag_gbrl:
+  algo_type: ppo_lag_gbrl
+  clip_range: 0.2
+  shared_tree_struct: true
+  max_depth: 4
+  grow_policy: oblivious
+  split_score_func: Cosine
+  lambda_penalty: 1.0
+  batch_size: 512
+  n_steps: 256
+  n_epochs: 20
+  num_envs: 16
+  policy_lr: 0.1705511311382153
+  value_lr: 0.010031711962959627
+  ent_coef: 0.0
+  gamma: 0.99
+  gae_lambda: 0.95
+  cost_limit: 0.1
+  lagrangian_multiplier_init: 1.6201234356499596e-05
+  lambda_lr: 0.5393262829966495
+
+cpo:
+  algo_type: cpo
+  batch_size: 256
+  n_steps: 4096
+  num_envs: 1
+  learning_rate: 0.00042950202018857575
+  cost_limit: 0.1
+  cg_damping: 0.00187948135592747
+  target_kl: 0.0016387067856230577
+  line_search_shrinking_factor: 0.5888427772684867
+  wrapper: normalize
+
+cup:
+  algo_type: cup
+  batch_size: 128
+  n_steps: 1024
+  n_epochs: 10
+  num_envs: 16
+  learning_rate: 7.367519582011658e-05
+  cost_limit: 0.1
+  lagrangian_multiplier_init: 0.000668708042300569
+  lambda_lr: 0.2741953938197271
+  cf_coef: 0.14504371500820049
+  clip_range_cf: 0.1515458583364053
+  wrapper: normalize
+
+ipo:
+  algo_type: ipo
+  batch_size: 256
+  n_steps: 256
+  n_epochs: 10
+  num_envs: 8
+  learning_rate: 0.0007561546385771371
+  cost_limit: 0.1
+  ent_coef: 0.020385966029092147
+  kappa: 0.0006562626810984562
+  penalty_max: 7.712996693345492
+  wrapper: normalize

@@ -1,0 +1,221 @@
+##############################################################################
+# Copyright (c) 2024-2026, NVIDIA Corporation. All rights reserved.
+#
+# Permission is hereby granted, free of charge, to any person obtaining a
+# copy of this software and associated documentation files (the "Software"),
+# to deal in the Software without restriction, including without limitation
+# the rights to use, copy, modify, merge, publish, distribute, sublicense,
+# and/or sell copies of the Software, and to permit persons to whom the
+# Software is furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in
+# all copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+# THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+# FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+# DEALINGS IN THE SOFTWARE.
+##############################################################################
+
+env:
+  evaluate: False
+  env_kwargs: null
+  verbose: 1
+  seed: 0
+  num_envs: 16
+  eval_kwargs:
+    eval_freq: 50000
+    stop_train: False
+    min_evals: 5
+    record: True
+    video_length: 200
+    max_no_improvement_evals: 10
+    n_eval_episodes: 10
+    deterministic: True
+  wrapper: null
+  log_interval: 10
+  total_n_steps: 1000000
+  device: 'cuda'
+save:
+  save_every: 0
+  save_name: 'default_name'
+  save_path: 'saved_models/'
+  specific_seed: null
+logging:
+  project: ""
+  run_name: 'default'
+  group_name: 'default_group'
+  entity: "default_entity"
+  log_dir: 'runs'
+params:
+  control_variates: False
+  split_score_func: "cosine"
+  generator_type: "Quantile"
+  shared_tree_struct: True
+  feature_weights: null
+  lambda_penalty: 1.0
+tree_optimizer:
+  policy_optimizer:
+    algo: 'SGD'
+    lr: 0.17
+  value_optimizer:
+    algo: 'SGD'
+    lr: 0.01
+  cost_optimizer:
+    algo: 'SGD'
+    lr: 0.01
+tree_struct:
+  max_depth: 4
+  grow_policy: oblivious
+  n_bins: 250
+  min_data_in_leaf: 0
+  par_th: 2
+split_rl:
+  n_steps: 256
+  gamma: 0.99
+  gae_lambda: 0.95
+  normalize_advantage: True
+  learning_rate: 3.0e-4
+  target_kl: null
+  batch_size: 512
+  n_epochs: 20
+  clip_range: 0.2
+  clip_range_vf: null
+  log_std_lr: lin_0.0017
+  min_log_std_lr: 0.000475
+  ent_coef: 0.08
+  vf_coef: 0.871923
+  max_policy_grad_norm: null
+  max_value_grad_norm: null
+  lambda_objs: [1.0, 1.0]
+  max_cost_grad_norm: null
+  fixed_std: False
+  log_std_init: -2
+ppo_lag:
+  wrapper_kwargs:
+    training: True
+    norm_obs: True
+    norm_reward: True
+  n_steps: 128
+  gamma: 0.99
+  gae_lambda: 0.95
+  normalize_advantage: True
+  batch_size: 64
+  n_epochs: 10
+  use_sde: False
+  stats_window_size: 100
+  sde_sample_freq: -1
+  learning_rate: 3.0e-4
+  clip_range: 0.2
+  clip_range_vf: null
+  clip_range_cf: null
+  max_grad_norm: 0.5
+  ent_coef: 0.0
+  vf_coef: 0.5
+  cf_coef: 0.5
+  cost_limit: null
+  lambda_lr: 0.035
+  lagrangian_multiplier_init: 0.001
+  lambda_optimizer: 'Adam'
+  lagrangian_upper_bound: null
+ppo_lag_gbrl:
+  n_steps: 256
+  gamma: 0.99
+  gae_lambda: 0.95
+  normalize_advantage: True
+  learning_rate: 3.0e-4
+  target_kl: null
+  batch_size: 512
+  n_epochs: 20
+  clip_range: 0.2
+  clip_range_vf: null
+  log_std_lr: lin_0.0017
+  min_log_std_lr: 0.000475
+  ent_coef: 0.08
+  vf_coef: 0.5
+  cf_coef: 0.5
+  max_policy_grad_norm: null
+  max_value_grad_norm: null
+  max_cost_grad_norm: null
+  fixed_std: False
+  log_std_init: -2
+  cost_limit: null
+  lambda_lr: 0.035
+  lagrangian_multiplier_init: 0.001
+  lambda_optimizer: 'Adam'
+  lagrangian_upper_bound: null
+cup:
+  wrapper_kwargs:
+    training: True
+    norm_obs: True
+    norm_reward: True
+  n_steps: 128
+  gamma: 0.99
+  gae_lambda: 0.95
+  normalize_advantage: True
+  batch_size: 64
+  n_epochs: 10
+  use_sde: False
+  stats_window_size: 100
+  sde_sample_freq: -1
+  learning_rate: 3.0e-4
+  clip_range: 0.2
+  clip_range_vf: null
+  clip_range_cf: null
+  max_grad_norm: 0.5
+  ent_coef: 0.0
+  vf_coef: 0.5
+  cf_coef: 0.5
+  lambda_lr: 0.035
+  cost_limit: null
+  lagrangian_multiplier_init: 0.001
+  lambda_optimizer: 'Adam'
+  lagrangian_upper_bound: 2.0
+ipo:
+  wrapper_kwargs:
+    training: True
+    norm_obs: True
+    norm_reward: True
+  n_steps: 128
+  gamma: 0.99
+  gae_lambda: 0.95
+  normalize_advantage: True
+  batch_size: 64
+  n_epochs: 10
+  use_sde: False
+  stats_window_size: 100
+  sde_sample_freq: -1
+  learning_rate: 3.0e-4
+  clip_range: 0.2
+  clip_range_vf: null
+  clip_range_cf: null
+  max_grad_norm: 0.5
+  ent_coef: 0.0
+  vf_coef: 0.5
+  cost_limit: null
+  kappa: 0.01
+  penalty_max: 0.5
+cpo:
+  wrapper_kwargs:
+    training: True
+    norm_obs: True
+    norm_reward: True
+  n_steps: 128
+  gamma: 0.99
+  gae_lambda: 0.95
+  normalize_advantage: True
+  target_kl: 0.01
+  batch_size: 64
+  use_sde: False
+  n_critic_updates: 10
+  stats_window_size: 100
+  sde_sample_freq: -1
+  learning_rate: 3.0e-4
+  cost_limit: null
+  line_search_shrinking_factor: 0.8
+  line_search_max_iter: 20
+  cg_damping: 0.1
+  cg_max_steps: 15

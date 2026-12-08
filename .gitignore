@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.vscode/
+.idea/
+
+# Experiment outputs
+logs/
+runs/
+wandb/
+saved_models/
+datasets/
+d3rlpy_logs/
+tmp/
